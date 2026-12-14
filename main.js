@@ -127,7 +127,6 @@
             }, 3000);
         }
     }
-     resetProgress();
 
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', function() {
