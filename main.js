@@ -146,3 +146,45 @@
             }
         });
     });
+
+// Persist progress between visits (localStorage)
+(function () {
+  var KEY = 'algoAcademyProgress.v1';
+  var SELECTOR = '[data-phase], [data-tutorial], [data-book]';
+  function idOf(cb) {
+    if (cb.dataset.phase) return 'phase:' + cb.dataset.phase;
+    if (cb.dataset.tutorial) return 'tutorial:' + cb.dataset.tutorial;
+    return 'book:' + cb.dataset.book;
+  }
+  function persist() {
+    try {
+      var ids = Array.prototype.slice.call(document.querySelectorAll(SELECTOR))
+        .filter(function (cb) { return cb.checked; })
+        .map(idOf);
+      localStorage.setItem(KEY, JSON.stringify(ids));
+    } catch (e) { /* storage unavailable (e.g. private mode) */ }
+  }
+  function restore() {
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { ids = []; }
+    if (!ids.length) return;
+    document.querySelectorAll(SELECTOR).forEach(function (cb) {
+      if (ids.indexOf(idOf(cb)) !== -1) cb.checked = true;
+    });
+    if (typeof updateProgress === 'function') updateProgress();
+  }
+  // Capture phase so the save runs even if another handler stops propagation
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.matches && e.target.matches(SELECTOR)) persist();
+  }, true);
+  // Keep storage in sync when the user confirms "Reset Progress"
+  if (typeof resetProgress === 'function') {
+    var originalReset = resetProgress;
+    window.resetProgress = function () {
+      var result = originalReset.apply(this, arguments);
+      persist();
+      return result;
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore); else restore();
+})();

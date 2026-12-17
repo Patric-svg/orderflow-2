@@ -20,7 +20,7 @@ A single-page learning roadmap organised into nine phases with time estimates, p
 
 - 🗺️ **9-phase roadmap**: market foundations, programming, maths and statistics, trading strategies, backtesting, your first strategy, advanced topics, production deployment and live trading
 - 📚 **Curated material**: tutorials by level, essential books, broker APIs, Python libraries, cloud platforms, communities and datasets
-- ✅ **Progress tracker**: phases, tutorials and books completed, with milestone messages and a reset button
+- ✅ **Progress tracker**: phases, tutorials and books completed, with milestone messages, a reset button, and progress saved in your browser between visits
 - 🧭 **Section navigation** with smooth scrolling
 - ⚡ **No build step**: plain HTML, CSS and JavaScript
 
@@ -64,13 +64,13 @@ docs/        # screenshot
 |---|---|---|
 | Live site shows **404 NOT_FOUND** at the root | The Vercel project still points at the old repository, where the page sat in `Desktop/algorithim.fx/` | In Vercel open the project → **Settings → Git**, connect it to `Patric-svg/orderflow-2`, set **Root Directory** to blank and redeploy |
 | A "reset all progress?" box appears on every page load | Older `main.js` called `resetProgress()` at load | Fixed in this repo; redeploy to pick up the change |
-| Progress disappears after a reload | Progress is kept in page memory; only milestone flags use `sessionStorage` | Expected for now; see the roadmap below |
+| Progress disappears after a reload | Browser storage blocked (private window or strict privacy settings), or site data was cleared | Use a normal window and allow site data for the site |
 | Page has no styling | `design.css` renamed or moved | Keep `index.html`, `design.css` and `main.js` in the same folder |
 | Buttons and checkboxes do nothing | `main.js` didn't load | Open the browser console (F12) and look for a 404 or script error |
 
 ## 🗺️ Roadmap
 
-- [ ] Save progress between visits with `localStorage`
+- [x] Save progress between visits with `localStorage`
 - [ ] Move phases and resources into a JSON file so content is easy to update
 - [ ] Light / dark theme toggle
 
